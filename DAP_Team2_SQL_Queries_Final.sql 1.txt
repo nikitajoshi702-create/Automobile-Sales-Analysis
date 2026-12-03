@@ -1,0 +1,1016 @@
+
+Import
+
+Export
+
+
+Run
+✨
+
+
+
+
+
+
+from google.colab import files
+uploaded = files.upload()
+
+143
+FROM Automobile_Sales;
+144
+​
+145
+-- 9. Displaying Customer Details
+146
+​
+147
+SELECT *
+148
+FROM Customer_Details
+149
+LIMIT 10;
+150
+​
+151
+-- 10. Joining Sales and Customer Details
+152
+​
+153
+SELECT
+154
+    A.ORDERNUMBER,
+155
+    A.CUSTOMERNAME,
+156
+    B.COUNTRY,
+157
+    B.CITY,
+158
+    A.PRODUCTLINE,
+159
+    A.SALES
+160
+FROM Automobile_Sales A
+161
+INNER JOIN Customer_Details B
+162
+ON A.CUSTOMERNAME = B.CUSTOMERNAME
+163
+ORDER BY A.SALES DESC;
+164
+​
+165
+-- 11. Customer-wise Revenue Analysis
+166
+​
+167
+SELECT
+168
+    B.CUSTOMERNAME,
+169
+    B.COUNTRY,
+170
+    COUNT(A.ORDERNUMBER) AS Total_Transactions,
+171
+    ROUND(SUM(A.SALES), 2) AS Total_Revenue
+172
+FROM Automobile_Sales A
+173
+INNER JOIN Customer_Details B
+174
+ON A.CUSTOMERNAME = B.CUSTOMERNAME
+175
+GROUP BY B.CUSTOMERNAME, B.COUNTRY
+176
+ORDER BY Total_Revenue DESC
+177
+LIMIT 15;
+178
+​
+179
+SELECT
+180
+    STATUS,
+181
+    COUNT(*) AS Total_Orders,
+History
+Automobile_Sales
+
+
+
+from google.colab import files
+uploaded = files.upload()
+14:54:15
+SQLITE_ERROR: sqlite3 result code 1: near "from": syntax error
+
+You have reached the hint limit in your SQL code according to your plan.
+
+AI Help
+
+
+Automobile_Sales
+
+
+
+ 
+-- ============================================
+-- AUTOMOBILE SALES ANALYSIS
+-- SQL DATA EXTRACTION
+...
+14:54:07
+SQLITE_ERROR: sqlite3 result code 1: near "Automobile_Sales": syntax error
+
+You have reached the hint limit in your SQL code according to your plan.
+
+AI Help
+
+
+Automobile_Sales
+
+
+
+
+SELECT
+    O.PRODUCTLINE,
+    COUNT(*) AS TOTAL_ORDERS,
+    SUM(O.SALES) AS TOTAL_REVENUE,
+    AVG(O
+...
+14:52:42
+Automobile_Sales
+
+
+
+sql_summary = pd.read_csv("SQL_ProductLine_Analysis.csv")
+ 
+display(sql_summary)
+14:51:53
+SQLITE_ERROR: sqlite3 result code 1: near "sql_summary": syntax error
+
+You have reached the hint limit in your SQL code according to your plan.
+
+AI Help
+
+
+Automobile_Sales
+
+
+
+ 
+-- ============================================
+-- AUTOMOBILE SALES ANALYSIS
+-- SQL DATA EXTRACTION
+...
+14:51:41
+SQLITE_ERROR: sqlite3 result code 1: near "Automobile_Sales": syntax error
+
+You have reached the hint limit in your SQL code according to your plan.
+
+AI Help
+
+
+Automobile_Sales
+
+
+
+from google.colab import files
+uploaded = files.upload()
+14:51:37
+SQLITE_ERROR: sqlite3 result code 1: near "from": syntax error
+
+You have reached the hint limit in your SQL code according to your plan.
+
+AI Help
+
+
+Automobile_Sales
+
+
+
+
+SELECT
+    O.PRODUCTLINE,
+    COUNT(*) AS TOTAL_ORDERS,
+    SUM(O.SALES) AS TOTAL_REVENUE,
+    AVG(O
+...
+14:51:04
+Automobile_Sales
+
+
+
+
+SELECT
+    C.CUSTOMERNAME,
+    C.COUNTRY,
+    O.ORDERNUMBER,
+    O.PRODUCTLINE,
+    O.SALES
+FROM Cus
+...
+14:50:17
+Automobile_Sales
+
+
+
+ 
+-- ============================================
+-- AUTOMOBILE SALES ANALYSIS
+-- SQL DATA EXTRACTION
+...
+14:49:18
+SQLITE_ERROR: sqlite3 result code 1: near "Automobile_Sales": syntax error
+
+You have reached the hint limit in your SQL code according to your plan.
+
+AI Help
+
+
+Automobile_Sales
+
+
+
+
+PRAGMA table_info(Customers);
+PRAGMA table_info(Sales_Orders);
+14:47:32
+Automobile_Sales
+
+
+
+INSERT INTO Sales_Orders
+SELECT
+    ORDERNUMBER,
+    ORDERLINENUMBER,
+    CUSTOMERNAME,
+    PRODUCTL
+...
+14:47:15
+Automobile_Sales
+
+
+
+CREATE TABLE Sales_Orders (
+    ORDERNUMBER INTEGER,
+    ORDERLINENUMBER INTEGER,
+    CUSTOMERNAME T
+...
+14:47:02
+Automobile_Sales
+
+
+
+INSERT INTO Sales_Orders
+SELECT
+    ORDERNUMBER,
+    ORDERLINENUMBER,
+    CUSTOMERNAME,
+    PRODUCTL
+...
+14:46:50
+SQLITE_ERROR: sqlite3 result code 1: no such table: Sales_Orders
+
+You have reached the hint limit in your SQL code according to your plan.
+
+AI Help
+
+
+Automobile_Sales
+
+
+
+CREATE TABLE Customers (
+    CUSTOMERNAME TEXT PRIMARY KEY,
+    COUNTRY TEXT,
+    CITY TEXT,
+    PHO
+...
+14:46:30
+SQLITE_ERROR: sqlite3 result code 1: table Customers already exists
+
+You have reached the hint limit in your SQL code according to your plan.
+
+AI Help
+
+
+Automobile_Sales
+
+
+
+CREATE TABLE Customers (
+    CUSTOMERNAME TEXT PRIMARY KEY,
+    COUNTRY TEXT,
+    CITY TEXT,
+    PHO
+...
+14:46:22
+Automobile_Sales
+
+
+
+
+SELECT
+    ORDERNUMBER,
+    CUSTOMERNAME,
+    COUNTRY,
+    SALES
+FROM Automobile_Sales
+WHERE COUNTRY
+...
+14:45:12
+Automobile_Sales
+
+
+
+
+SELECT
+    ORDERNUMBER,
+    CUSTOMERNAME,
+    COUNTRY,
+    SALES
+FROM Automobile_Sales
+WHERE COUNTRY
+...
+14:42:19
+Automobile_Sales
+
+
+
+
+SELECT
+    PRODUCTLINE,
+    COUNT(*) AS Total_Orders,
+    SUM(QUANTITYORDERED) AS Total_Quantity,
+  
+...
+14:41:30
+Automobile_Sales
+
+
+
+
+SELECT
+    ORDERNUMBER,
+    CUSTOMERNAME,
+    COUNTRY,
+    SALES
+FROM Automobile_Sales
+WHERE COUNTRY
+...
+14:39:46
+Automobile_Sales
+
+
+
+
+SELECT
+    COUNT(*) AS Total_Records,
+    SUM(CASE WHEN CUSTOMERNAME IS NULL THEN 1 ELSE 0 END) AS M
+...
+14:36:15
+Automobile_Sales
+
+
+
+
+SELECT
+    CUSTOMERNAME,
+    COUNTRY,
+    SALES
+FROM Automobile_Sales
+WHERE CUSTOMERNAME LIKE '%Gift
+...
+14:35:37
+Automobile_Sales
+
+
+
+
+SELECT
+    CUSTOMERNAME,
+    COUNTRY,
+    COUNT(*) AS Total_Orders,
+    ROUND(SUM(SALES), 2) AS Tota
+...
+14:31:07
+Automobile_Sales
+
+
+
+
+SELECT
+    COUNTRY,
+    PRODUCTLINE,
+    COUNT(*) AS Total_Orders,
+    ROUND(SUM(SALES), 2) AS Total
+...
+14:30:54
+Automobile_Sales
+
+
+
+
+SELECT
+    STATUS,
+    COUNT(*) AS Total_Orders,
+    ROUND(SUM(SALES), 2) AS Total_Revenue,
+    ROUN
+...
+14:30:41
+Automobile_Sales
+
+
+
+
+-- 11. Customer-wise Revenue Analysis
+ 
+SELECT
+    B.CUSTOMERNAME,
+    B.COUNTRY,
+    COUNT(A.ORDERNU
+...
+14:30:01
+Automobile_Sales
+
+
+
+
+-- 10. Joining Sales and Customer Details
+ 
+SELECT
+    A.ORDERNUMBER,
+    A.CUSTOMERNAME,
+    B.COUNT
+...
+14:29:05
+Automobile_Sales
+
+
+
+
+-- 9. Displaying Customer Details
+ 
+SELECT *
+FROM Customer_Details
+LIMIT 10;
+14:28:33
+Automobile_Sales
+
+
+
+CREATE TABLE Customer_Details AS
+SELECT DISTINCT
+    CUSTOMERNAME,
+    COUNTRY,
+    CITY,
+    PHONE
+ 
+...
+14:28:19
+Automobile_Sales
+
+
+
+
+-- 7. Filtering Product Categories Using HAVING
+ 
+SELECT
+    PRODUCTLINE,
+    ROUND(SUM(SALES), 2) AS
+...
+14:27:11
+Automobile_Sales
+
+
+
+
+-- 6. Filtering High-Value Transactions
+ 
+SELECT
+    ORDERNUMBER,
+    CUSTOMERNAME,
+    PRODUCTLINE,
+ 
+...
+14:26:51
+Automobile_Sales
+
+
+
+
+-- 5. Overall Sales Statistics
+ 
+SELECT
+    COUNT(*) AS Total_Transactions,
+    SUM(QUANTITYORDERED) 
+...
+14:26:34
+Automobile_Sales
+
+
+
+
+-- 4. Deal Size Performance Analysis
+ 
+SELECT
+    DEALSIZE,
+    COUNT(*) AS Total_Orders,
+    ROUND(S
+...
+14:26:03
+Automobile_Sales
+
+
+
+
+-- 3. Monthly Sales Trend Analysis
+ 
+SELECT
+    YEAR_MONTH,
+    COUNT(*) AS Total_Orders,
+    ROUND(S
+...
+14:25:49
+Automobile_Sales
+
+
+
+
+SELECT
+    PRODUCTLINE,
+    COUNT(*) AS Total_Orders,
+    SUM(QUANTITYORDERED) AS Total_Quantity,
+  
+...
+14:25:02
+Automobile_Sales
+
+
+
+
+-- 2. Country-wise Sales Analysis
+ 
+SELECT
+    COUNTRY,
+    COUNT(*) AS Total_Orders,
+    ROUND(SUM(S
+...
+14:24:56
+Automobile_Sales
+
+
+
+ 
+-- ============================================
+-- AUTOMOBILE SALES ANALYSIS
+-- SQL DATA EXTRACTION
+...
+14:24:18
+SQLITE_ERROR: sqlite3 result code 1: near "Automobile_Sales": syntax error
+
+You have reached the hint limit in your SQL code according to your plan.
+
+AI Help
+
+
+Automobile_Sales
+
+
+
+
+ 
+-- ============================================
+-- AUTOMOBILE SALES ANALYSIS
+-- SQL DATA EXTRACTION
+...
+14:23:46
+Automobile_Sales
+
+
+
+
+ 
+-- ============================================
+-- AUTOMOBILE SALES ANALYSIS
+-- SQL DATA EXTRACTION
+...
+14:23:38
+Automobile_Sales
+
+
+
+
+ 
+-- ============================================
+-- AUTOMOBILE SALES ANALYSIS
+-- SQL DATA EXTRACTION
+...
+14:23:26
+Automobile_Sales
+
+
+
+
+SELECT 'c1' AS Column_Name, c1 AS Original_Heading FROM (SELECT * FROM Automobile_Sales_Cleaned LIMI
+...
+14:22:10
+Automobile_Sales
+
+
+
+
+SELECT 'c1' AS Column_Name, c1 AS Original_Heading FROM (SELECT * FROM Automobile_Sales_Cleaned LIMI
+...
+14:21:55
+Automobile_Sales
+
+
+
+
+SELECT 'c1' AS Column_Name, c1 AS Original_Heading FROM Automobile_Sales_Cleaned
+UNION ALL
+SELECT 'c
+...
+14:20:38
+Automobile_Sales
+
+
+
+
+SELECT *
+FROM Automobile_Sales_Cleaned
+LIMIT 1;
+14:19:51
+Automobile_Sales
+
+
+
+
+SELECT *
+FROM Automobile_Sales_Cleaned
+LIMIT 5;
+14:19:04
+Automobile_Sales
+
+
+
+PRAGMA table_info(Automobile_Sales_Cleaned);
+ 
+-- Displaying first 10 records
+ 
+SELECT *
+FROM Automobi
+...
+14:17:57
+SQLITE_ERROR: sqlite3 result code 1: no such column: SALES
+
+You have reached the hint limit in your SQL code according to your plan.
+
+AI Help
+
+
+Automobile_Sales
+
+
+
+
+PRAGMA table_info(Automobile_Sales_Cleaned);
+ 
+-- Displaying first 10 records
+ 
+SELECT *
+FROM Automobi
+...
+14:17:48
+Automobile_Sales
+
+
+
+
+PRAGMA table_info(Automobile_Sales_Cleaned);
+ 
+-- Displaying first 10 records
+ 
+SELECT *
+FROM Automobi
+...
+14:17:41
+Automobile_Sales
+
+
+
+
+PRAGMA table_info(Automobile_Sales_Cleaned);
+ 
+-- Displaying first 10 records
+ 
+SELECT *
+FROM Automobi
+...
+14:17:21
+Automobile_Sales
+
+
+
+
+PRAGMA table_info(Automobile_Sales_Cleaned);
+ 
+-- Displaying first 10 records
+ 
+SELECT *
+FROM Automobi
+...
+14:17:11
+Automobile_Sales
+
+
+
+
+PRAGMA table_info(Automobile_Sales_Cleaned);
+14:17:02
+Automobile_Sales
+
+
+
+-- Checking available tables in the database
+ 
+SELECT name
+FROM sqlite_master
+WHERE type = 'table';
+ 
+ 
+...
+14:16:09
+SQLITE_ERROR: sqlite3 result code 1: near ";": syntax error
+
+You have reached the hint limit in your SQL code according to your plan.
+
+AI Help
+
+
+Automobile_Sales
+
+
+
+-- Checking available tables in the database
+ 
+SELECT name
+FROM sqlite_master
+WHERE type = 'table';
+ 
+ 
+...
+14:16:02
+SQLITE_ERROR: sqlite3 result code 1: near ";": syntax error
+
+You have reached the hint limit in your SQL code according to your plan.
+
+AI Help
+
+
+Automobile_Sales
+
+
+
+-- Checking available tables in the database
+ 
+SELECT name
+FROM sqlite_master
+WHERE type = 'table';
+ 
+ 
+...
+14:15:40
+SQLITE_ERROR: sqlite3 result code 1: near ";": syntax error
+
+You have reached the hint limit in your SQL code according to your plan.
+
+AI Help
+
+
+Automobile_Sales
+
+
+
+-- Checking available tables in the database
+ 
+SELECT name
+FROM sqlite_master
+WHERE type = 'table';
+ 
+ 
+...
+14:15:32
+SQLITE_ERROR: sqlite3 result code 1: no such table: Automobile_Sales
+
+You have reached the hint limit in your SQL code according to your plan.
+
+AI Help
+
+
+Automobile_Sales
+
+
+
+-- Checking available tables in the database
+ 
+SELECT name
+FROM sqlite_master
+WHERE type = 'table';
+ 
+ 
+...
+14:15:27
+SQLITE_ERROR: sqlite3 result code 1: no such table: Automobile_Sales
+
+You have reached the hint limit in your SQL code according to your plan.
+
+AI Help
+
+
+Automobile_Sales
+
+
+
+
+-- Checking available tables in the database
+ 
+SELECT name
+FROM sqlite_master
+WHERE type = 'table';
+ 
+ 
+...
+14:15:18
+Automobile_Sales
+
+
+
+
+-- Checking available tables in the database
+ 
+SELECT name
+FROM sqlite_master
+WHERE type = 'table';
+14:14:23
+SQL day 2 (lec 15).3
+
+
+
+CREATE TABLE Automobile_Sales_Cleaned (c1 TEXT, c2 TEXT, c3 TEXT, c4 TEXT, c5 TEXT, c6 TEXT, c7 TEXT
+...
+14:12:01
+SQL day 2 (lec 15).2
+
+
+
+ 
+-- ==========================================
+-- PROJECT: AUTOMOBILE SALES ANALYSIS
+-- SUBJECT: DAT
+...
+14:10:23
+SQLITE_ERROR: sqlite3 result code 1: no such table: Automobile_Sales
+
+You have reached the hint limit in your SQL code according to your plan.
+
+AI Help
+
+
+SQL day 2 (lec 15).2
+
+
+
+ 
+-- ==========================================
+-- PROJECT: AUTOMOBILE SALES ANALYSIS
+-- SUBJECT: DAT
+...
+14:10:06
+SQLITE_ERROR: sqlite3 result code 1: no such table: Automobile_Sales
+
+You have reached the hint limit in your SQL code according to your plan.
+
+AI Help
+
+
+SQL day 2 (lec 15).2
+
+
+
+
+ 
+-- ==========================================
+-- PROJECT: AUTOMOBILE SALES ANALYSIS
+-- SUBJECT: DAT
+...
+14:09:58
+Automobile Sales Assignment
+
+
+
+
+-- 3. Checking table structure
+ 
+PRAGMA table_info(Automobile_Sales);
+14:00:47
+Automobile Sales Assignment
+
+
+
+
+SELECT COUNT(*) AS Total_Records
+FROM Automobile_Sales;
+14:00:28
+Automobile Sales Assignment
+
+
+
+
+-- 1. Displaying the first 10 records
+ 
+SELECT *
+FROM Automobile_Sales
+LIMIT 10;
+14:00:00
+Automobile Sales Assignment
+
+
+
+
+SELECT *
+FROM Automobile_Sales
+LIMIT 3;
+13:57:28
+Automobile Sales Assignment
+
+
+
+
+ 
+ 
+PRAGMA table_info(Automobile_Sales);
+ 
+13:57:16
+Automobile Sales Assignment
+
+
+
+
+ 
+-- Checking the first 10 records
+ 
+SELECT *
+FROM Automobile_Sales
+LIMIT 10;
+ 
+13:54:47
+Automobile Sales Assignment
+
+
+
+CREATE TABLE Automobile_Sales (c1 TEXT, c2 TEXT, c3 TEXT, c4 TEXT, c5 TEXT, c6 TEXT, c7 TEXT, c8 TEX
+...
+13:54:29
+History
+About
+ Settings
+SQLite storage
+
+Memory
+
+ → "Create SQLite DB"
+I recommend using the latest version of Chrome for OpFS
+
+History storage
+
+Memory
+
+
+- clear old(30+ day) db history
+
+* сlose all other tabs with this site open, then refresh the page.
+
+SQL check
+
+Errors + warnings
+
+Left Menu
+Editor
+Skins
+
+Night (dark)
+
+
+Color settings
+
+Table
+Hover cell
+None
+
+Format number
+None
+
+Old button panel
+
+Use direct connection
